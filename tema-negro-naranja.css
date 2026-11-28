@@ -323,3 +323,26 @@ html body .st-worst .bar i{display:block;height:100%;background:var(--ring)}
 html body .st-worst b{min-width:72px;text-align:right}
 html body .st-worst small{color:#8e8e93;font-weight:500}
 html body .st-worst{margin-top:6px}html body h3.mt16{margin-top:18px}html body .v25-ring-inside small{font-size:9px;letter-spacing:-.2px}
+
+/* 3.3.40 · Catálogo completo (diseño propio) */
+html body .cc-entry{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:10px 0 12px;padding:14px 16px;border-radius:14px;border:1px solid #ff6a2b;background:#2a1209;color:#fff;text-align:left}
+html body .cc-entry strong{font-size:16px}html body .cc-entry span{color:#ffb38f;font-size:13px}
+html body .cc-filters .input{min-height:42px}
+html body .cc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+html body .cc-list{list-style:none;padding:0;margin:0}
+html body .cc-list li{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #1f1f21;cursor:pointer}
+html body .cc-img{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#1c1c1e;display:flex;align-items:center;justify-content:center;overflow:hidden}
+html body .cc-img img{width:100%;height:100%;object-fit:contain}
+html body .cc-who{flex:1;min-width:0;color:#fff}
+html body .cc-who small{display:block;color:#a1a1a6;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .cc-num{display:grid;grid-template-columns:auto auto;gap:0 6px;align-items:baseline;text-align:right;color:#fff}
+html body .cc-num small{color:#8e8e93;font-size:10px}
+html body .cc-big{display:flex;justify-content:center;padding:6px 0 10px}
+html body .cc-big img{width:200px;height:200px;object-fit:contain}
+html body .cc-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+html body .cc-chips span{display:flex;flex-direction:column;align-items:center;min-width:86px;padding:8px 10px;border-radius:12px;background:#1c1c1e;border:1px solid #2c2c2e;color:#a1a1a6;font-size:11px}
+html body .cc-chips b{font-size:20px;color:#fff}
+html body .cc-specs{width:100%;border-collapse:collapse}
+html body .cc-specs th{color:#a1a1a6;font-weight:500;text-align:left;padding:8px 4px;border-bottom:1px solid #1f1f21;width:42%}
+html body .cc-specs td{color:#fff;padding:8px 4px;border-bottom:1px solid #1f1f21}
+html body .cc-credit{text-align:center;font-size:11px;color:#6e6e73!important}
