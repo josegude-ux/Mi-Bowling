@@ -1,6 +1,6 @@
 'use strict';
 /* Mi Bowling · versión analítica local. Sin dependencias ni cuentas. */
-const APP_VERSION='3.3.45-prueba';
+const APP_VERSION='3.3.46-prueba';
 const KEY='mi-bowling-analitica-v2', OLDKEY='mi-bowling-v1';
 const PINS=[1,2,3,4,5,6,7,8,9,10], RACK=[[7,8,9,10],[4,5,6],[2,3],[1]];
 const $=id=>document.getElementById(id);
@@ -326,7 +326,6 @@ function home(){
   out.push(`<button type="button" class="hm-card hm-last" onclick="activeId=${esc(JSON.stringify(s.id))};go('detalle')" aria-label="Última partida: ${score(g)} puntos, ${esc(kind)} del ${ld.getUTCDate()} de ${HM_MONTHS[ld.getUTCMonth()]}. Ver la sesión"><span class="hm-row"><span class="hm-col"><span class="hm-kicker">Última partida</span><span class="hm-sub">${esc(kind)} · ${HM_DAYS_S[ld.getUTCDay()]} ${ld.getUTCDate()} ${HM_MONTHS_S[ld.getUTCMonth()]}${s.venue?' · '+esc(s.venue):''}${s.games.length>1?' · partida '+n:''}</span></span><span class="hm-big">${score(g)}</span></span>${sheet}</button>`);
  }else out.push(`<button type="button" class="hm-card hm-empty" onclick="go('nueva')"><span class="hm-kicker">Empieza aquí</span><strong>Aún no hay partidas</strong><span class="hm-sub">Registra la primera y aquí verás tu resultado, tu media y tu evolución.</span></button>`);
  out.push(fbHomeCard());
- out.push(`<button type="button" class="hm-card imp-entry" onclick="go('importar')"><span class="hm-col"><span class="hm-kicker2">Importar PDF</span><span class="hm-sub">Resultados, cuadros y clasificaciones · la app reconoce cuál es</span></span><span class="imp-arrow" aria-hidden="true">›</span></button>`);
  const tr=hmScoreGames('entrenamiento'),of=hmScoreGames('oficial');
  if(tr.length||of.length){
   const avg=a=>a.length?a.reduce((x,g)=>x+score(g),0)/a.length:null,month=now.slice(0,7);

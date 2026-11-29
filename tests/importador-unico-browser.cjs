@@ -17,7 +17,7 @@ const fgbDir='/mnt/user-data/uploads',FGB=fs.existsSync(fgbDir)?fs.readdirSync(f
   const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
   await p.goto(base);await p.waitForFunction(()=>typeof go==='function'&&!!window.MiBowlingEscritura&&!!window.MiBowlingImportador,null,{timeout:30000});
   // Acceso desde Inicio
-  await p.evaluate(()=>go('inicio'));await p.click('.imp-entry');assert.equal(await p.evaluate(()=>tab),'importar');
+  await p.evaluate(()=>go('inicio'));assert.equal(await p.locator('.imp-entry').count(),0,'no está en Inicio');await p.evaluate(()=>go('calendario'));await p.click('.cal-head-actions button:has-text("Importar PDF")');assert.equal(await p.evaluate(()=>tab),'importar');
   const before=await p.evaluate(()=>JSON.stringify(liga32));
   // Varios a la vez, sin «Mi equipo»
   await p.setInputFiles('input[type=file][onchange^="impPick"]',[res,cuadro,scan,otro,...FGB]);
