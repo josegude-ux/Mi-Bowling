@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),L=require('../integracion/lugares.js');
+assert.deepEqual(L.coords('https://www.google.com/maps/place/Bowling+Vigo/@42.2314,-8.7124,17z/data=!3m1!4b1!4m6!3m5!1s0x0:0x0!8m2!3d42.2315!4d-8.7126'),{lat:42.2315,lon:-8.7126});
+assert.deepEqual(L.coords('https://maps.google.com/?q=43.3623,-8.4115'),{lat:43.3623,lon:-8.4115});
+assert.deepEqual(L.coords('https://waze.com/ul?ll=40.4168%2C-3.7038&navigate=yes'),{lat:40.4168,lon:-3.7038});
+assert.deepEqual(L.coords('https://maps.apple.com/?ll=41.3874,2.1686&q=Hotel'),{lat:41.3874,lon:2.1686});
+assert.deepEqual(L.coords('42.88, -8.54'),{lat:42.88,lon:-8.54});
+assert.equal(L.coords('https://maps.app.goo.gl/AbCdEf123'),null);
+assert.equal(L.cleanUrl('Mira esto https://maps.app.goo.gl/AbC12. Saludos'),'https://maps.app.goo.gl/AbC12');
+let k=L.links({name:'Hotel Sol',address:'Calle Mayor 1, Madrid'});
+assert.match(k.google,/query=Hotel%20Sol%2C%20Calle%20Mayor/);assert.match(k.waze,/^https:\/\/waze\.com\/ul\?q=Hotel/);assert.match(k.apple,/maps\.apple\.com\/\?q=/);
+k=L.links({name:'X',lat:42.2,lon:-8.7});assert.match(k.waze,/ll=42\.2%2C-8\.7&navigate=yes/);assert.match(k.google,/query=42\.2%2C-8\.7/);
+k=L.links({name:'X',url:'https://maps.app.goo.gl/AbC12'});assert.equal(k.google,'https://maps.app.goo.gl/AbC12');assert.match(k.waze,/q=X/);
+assert.equal(L.links({}),null);
+const P=[{id:1,type:'bolera',name:'Bowling Xanadú',address:'Arroyomolinos'},{id:2,type:'hotel',name:'Hotel Xanadú'}];
+assert.equal(L.match(P,'BOWLING XANADÚ (ARROYOMOLINOS, MADRID)','bolera').id,1);assert.equal(L.match(P,'Ozone Bowling Madrid','bolera'),null);
+console.log('lugares: OK');

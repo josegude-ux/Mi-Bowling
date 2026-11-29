@@ -379,3 +379,26 @@ html body .cc-credit{text-align:center;font-size:11px;color:#6e6e73!important}
 .set-body{padding:0 16px 8px}
 .set-body>.card{background:transparent!important;border:0;border-top:1px solid var(--rc-line);border-radius:0;box-shadow:none;margin:0;padding:14px 0}
 .set-body>.card h2,.set-body>.card strong:first-child{font-size:15px}
+/* 3.3.44 · Lugares */
+.cal-head-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.lg-cal{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.lg-cal .lg-open{align-self:flex-start;min-height:40px}
+.lg-place{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--rc-line)}
+.lg-card .lg-place:first-of-type,.lg-cal .lg-place:first-child{border-top:0;padding-top:4px}
+.lg-who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lg-type{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--rc-acc2)}
+.lg-who strong{color:var(--rc-text);font-size:16px}
+.lg-who small{color:var(--rc-muted);overflow-wrap:anywhere}
+.lg-tel{color:var(--rc-acc2);font-weight:600;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.lg-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lg-btn{display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 4px;border-radius:12px;background:var(--rc-s2);color:var(--rc-text)!important;font-size:13px;font-weight:600;text-decoration:none;text-align:center}
+.lg-btn.lg-waze{background:#33ccff22;color:#7fdcff!important}
+.lg-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lg-actions .btn{min-height:40px}
+.lg-stay,.lg-used{color:var(--rc-muted);font-size:13px}
+.lg-stay-grid{margin-top:10px}
+.lg-text{min-height:110px;resize:vertical}
+.lg-del{color:var(--rc-red)!important;border-color:#ff453a55!important}
+.lg-card{margin-top:12px}
+.lg-btn{white-space:nowrap}
+.lg-btn::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.6;margin-right:6px}
