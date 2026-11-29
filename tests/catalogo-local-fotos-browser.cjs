@@ -21,8 +21,13 @@ const LISTA=[['Storm Bowling','EquinoX'],['Brunswick Bowling','C•(System) 4.5'
   // Ficha de un modelo histórico con foto del catálogo
   await p.fill('#arsenal-catalog-search','C-System 4.5');await p.click('.arsenal-catalog-card:visible .arsenal-card-target');
   await p.waitForSelector('.arsenal-detail-image.arsenal-cc-slot img',{timeout:8000});assert.equal(await p.isVisible('.arsenal-detail-image.arsenal-cc-slot'),true);
+  // Mis bolas: bola manual sin foto toma la del catálogo; la de foto propia no cambia
+  await p.evaluate(()=>{db.balls.push({id:'m1',brand:'Storm',model:'Equinox',weight:'15 lb',kind:'Reactiva',notes:'',photo:'',retired:false},{id:'m2',brand:'DV8',model:'Outsider',weight:'',kind:'',notes:'',photo:'data:image/gif;base64,R0lGODlhAQABAAAAACw=',retired:false});save();setArsenalPanel('list');render()});
+  await p.waitForSelector('.ball-card img.arsenal-cc-photo',{timeout:8000});
+  const mb=await p.evaluate(()=>({cc:document.querySelectorAll('.ball-card img.arsenal-cc-photo').length,own:[...document.querySelectorAll('.ball-card img')].some(i=>i.src.startsWith('data:image/gif')),stored:db.balls.find(b=>b.id==='m1').photo}));
+  assert.equal(mb.cc,1);assert(mb.own,'conserva su foto');assert.equal(mb.stored,'','no se guarda en el móvil');
   // Sin nube: no rompe nada
   await p.evaluate(()=>{window.MiBowlingNube={...window.MiBowlingNube,catalogo:undefined};setArsenalPanel('catalog');render()});
   assert.equal(await p.locator('.arsenal-catalog-card img.arsenal-cc-photo').count(),0);
-  assert.deepEqual(errs,[]);console.log('CATALOGO LOCAL FOTOS PASS · emparejado, 6 fotos, sin 1992, ficha, sin nube');
+  assert.deepEqual(errs,[]);console.log('CATALOGO LOCAL FOTOS PASS · emparejado, 6 fotos, sin 1992, ficha, Mis bolas, sin nube');
  }finally{await b.close();srv.close()}})().catch(e=>{console.error(e);process.exit(1)});

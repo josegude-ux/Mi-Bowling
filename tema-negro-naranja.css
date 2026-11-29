@@ -346,3 +346,23 @@ html body .cc-specs{width:100%;border-collapse:collapse}
 html body .cc-specs th{color:#a1a1a6;font-weight:500;text-align:left;padding:8px 4px;border-bottom:1px solid #1f1f21;width:42%}
 html body .cc-specs td{color:#fff;padding:8px 4px;border-bottom:1px solid #1f1f21}
 html body .cc-credit{text-align:center;font-size:11px;color:#6e6e73!important}
+/* 3.3.42 · Importador único de PDF */
+.hm-card.imp-entry{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:14px 16px}
+.imp-entry .imp-arrow{font-size:28px;line-height:1;color:var(--rc-acc)}
+.imp-pick{cursor:pointer;text-align:center}
+.imp-list{list-style:none;margin:12px 0 0;padding:0}
+.imp-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--rc-line)}
+.imp-item:last-child{border-bottom:0}
+.imp-who{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.imp-who strong{color:var(--rc-text,#f2f2f2)}
+.imp-who small{color:var(--rc-muted);overflow-wrap:anywhere}
+.imp-item.is-bad strong{color:#ff8a80}
+.imp-item.is-busy strong{color:var(--rc-muted)}
+.imp-item .btn{flex:none;min-height:40px}
+.imp-help{margin-top:12px;color:#cfcfd2}
+.imp-help summary{cursor:pointer;color:var(--rc-acc);min-height:40px;display:flex;align-items:center}
+.imp-help ul{margin:6px 0;padding-left:18px}
+.imp-help li{margin:4px 0}
+.imp-card .imp-pick{display:flex;width:100%;justify-content:center;align-items:center;min-height:48px}
+.imp-help,.imp-help summary{background:transparent!important}
+.imp-help summary{color:var(--rc-acc)!important;font-weight:600}
