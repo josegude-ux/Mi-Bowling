@@ -45,7 +45,7 @@ c.catalog100Rows=[{id:'fake-cat',brand:'FICTICIO',model:'REF FICTICIA',approved:
  assert(JSON.stringify(db.sessions)===history,'Historical rolls changed');
  assert(db.balls.map(x=>x.photo).join('|')===photos,'Photos changed');
  assert(app.includes("const KEY='mi-bowling-analitica-v2', OLDKEY='mi-bowling-v1'"),'Data schema key changed');
- assert(/const RELEASE="[^"]*cachefix2[^"]*cp030-retired-settings-v3336-asistente-contraste-prueba[^"[^"[^"[^"]*v3342-importador-unico"/.test(sw),'Cachefix2 or candidate release marker missing');
+ assert(/const RELEASE="[^"]*cachefix2[^"]*cp030-retired-settings-v3336-asistente-contraste-prueba[^"[^"[^"[^"]*v3343-ajustes-agrupados"/.test(sw),'Cachefix2 or candidate release marker missing');
  assert(!sw.includes('skipWaiting()'),'Forced SW activation');
  const hashes=JSON.parse(sw.match(/^const HASHES=(\{.*\});$/m)[1]);
  assert(Object.keys(hashes).length===75,'Expected 75 PWA hashes');
