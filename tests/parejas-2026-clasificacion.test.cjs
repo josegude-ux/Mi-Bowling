@@ -82,4 +82,10 @@ const hashes=JSON.parse(matches[1]);for(const f of ['index.html','integracion/pa
  assert.equal(hashes['./'+f],actual,'SW SHA-256 '+f);
 }
 assert.equal(hashes['./'],hashes['./index.html']);
+// 3.3.48 · Fecha de cabecera no es fila; el error señala fila y motivo.
+{const r=C.parseTextLines(['CLASIFICACION 2ª MASCULINA','28 Y 29 NOV 2026','1 CAPITAL BOWLING 2400','2 CELTA XUNTA 2300']);assert.deepEqual(r.rows.map(x=>x.team),['CAPITAL BOWLING','CELTA XUNTA'],'sin «Y 29 NOV»');
+ const err=f=>{try{f();return null}catch(e){return [e.message,e.row,e.reason]}};
+ assert.deepEqual(err(()=>C.validateRows([{pos:1,team:'A',cat:'2ª',bolos:1},{pos:2,team:'CELTA XUNTA',cat:'',bolos:1}],'2ª')),['REVISAR_FILA',1,'categoria']);
+ assert.deepEqual(err(()=>C.validateRows([{pos:1,team:'A',cat:'2ª',bolos:''},{pos:2,team:'CELTA XUNTA',cat:'2ª',bolos:1}],'2ª')),['REVISAR_FILA',0,'bolos']);
+ assert.deepEqual(err(()=>C.validateRows([{pos:1,team:'A',cat:'2ª',bolos:9},{pos:1,team:'CELTA XUNTA',cat:'2ª',bolos:1}],'2ª')),['POSICION_DUPLICADA',1,'duplicada']);}
 console.log('PAREJAS-2026-CLASIFICACION-DOMAIN PASS: 2 categorias, Celta, duplicados, snapshots, medias separadas, 4 SHA.');

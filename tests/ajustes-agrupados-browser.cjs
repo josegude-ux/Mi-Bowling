@@ -9,7 +9,7 @@ const srv=http.createServer((q,r)=>{let rel=decodeURIComponent(new URL(q.url,'ht
   await p.evaluate(()=>go('ajustes'));
   const g=await p.evaluate(()=>[...document.querySelectorAll('.set-group')].map(d=>[d.dataset.set,d.open,d.querySelector('.set-sum strong').textContent,d.querySelector('.set-sum small').textContent]));
   assert.deepEqual(g.map(x=>x[0]),['juego','copias','bolas','app']);assert(g.every(x=>!x[1]),'plegados');
-  assert.match(g[0][3],/Diestra · pregunta al empezar/);assert.match(g[1][3],/Sin copia en la nube/);assert.match(g[3][3],/Versión 3\.3\.47/);
+  assert.match(g[0][3],/Diestra · pregunta al empezar/);assert.match(g[1][3],/Sin copia en la nube/);assert.match(g[3][3],/Versión 3\.3\.48/);
   const h=await p.evaluate(()=>document.documentElement.scrollHeight);assert(h<1000,'pantalla corta: '+h);
   await p.screenshot({path:'/tmp/aj-plegado.png'});
   // Abrir «Mi juego», cambiar la mano: el grupo sigue abierto y el resumen cambia

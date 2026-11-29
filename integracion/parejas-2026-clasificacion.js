@@ -88,6 +88,8 @@
     part=m[4]===undefined?null:Number(m[4]),bolos=Number(m[5].replace(/\./g,''));
    if(pos<1||pos>100||!name||bolos<0||bolos>7200||!Number.isInteger(bolos)||part!==null&&(part<1||part>12))continue;
    if(/(?:\bPOS\b|\bBOLOS\b)/.test(norm(name)))continue;
+   // 3.3.48 · Fechas de cabecera («28 Y 29 NOV 2026») no son filas: el año se leía como bolos.
+   if(/\b(ENE(RO)?|FEB(RERO)?|MAR(ZO)?|ABR(IL)?|MAY(O)?|JUN(IO)?|JUL(IO)?|AGO(STO)?|SEPT?(IEMBRO)?|OCT(UBRE)?|NOV(IEMBRO)?|DIC(IEMBRE)?)\b/.test(norm(name))&&/\d/.test(name))continue;
    const key=[cat||'?',pos,norm(name)].join('|');
    if(seen.has(key))continue;seen.add(key);recognized++;
    rows.push({pos,cat,team:name,bolos,part});
@@ -134,11 +136,16 @@
   if(!CATEGORIES.includes(selectedCategory))throw Error('CATEGORIA_OBLIGATORIA');
   if(!Array.isArray(rows)||rows.length<2||rows.length>MAX_ROWS)throw Error('FILAS_INSUFICIENTES');
   const result=[],used=new Set();
-  for(const x of rows){
+  // 3.3.48 · El error indica la fila (row) y el motivo (reason) para señalarla en la revisión.
+  const fail=(code,row,reason)=>Object.assign(Error(code),{row,reason});
+  for(const [i,x] of rows.entries()){
    const pos=Number(x.pos),bolos=Number(x.bolos),cat=category(x.cat),team=String(x.team||'').trim().slice(0,110);
-   if(!Number.isInteger(pos)||pos<1||pos>100||!Number.isInteger(bolos)||bolos<0||bolos>7200||!team||!cat)throw Error('REVISAR_FILA');
+   if(!team)throw fail('REVISAR_FILA',i,'nombre');
+   if(!cat)throw fail('REVISAR_FILA',i,'categoria');
+   if(!Number.isInteger(pos)||pos<1||pos>100)throw fail('REVISAR_FILA',i,'posicion');
+   if(String(x.bolos??'').trim()===''||!Number.isInteger(bolos)||bolos<0||bolos>7200)throw fail('REVISAR_FILA',i,'bolos');
    const key=cat+'|'+pos;
-   if(used.has(key))throw Error('POSICION_DUPLICADA');
+   if(used.has(key))throw fail('POSICION_DUPLICADA',i,'duplicada');
    used.add(key);result.push({pos,cat,team,bolos});
   }
   const own=result.filter(x=>x.cat===selectedCategory&&isCelta(x.team));
