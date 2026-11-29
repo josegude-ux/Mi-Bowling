@@ -29,9 +29,22 @@
   const hit=assumed.length+explicit.length;
   // Diagnóstico antiguo: los bolos 1 y 3 derribados NO prueban pocket.
   const legacyHits=first.filter(r=>Array.isArray(r.pins)&&r.pins.includes(1)&&r.pins.includes(hand==='zurdo'?2:3)).length;
+  // 3.3.45 · Plenos por tipo de entrada: en pocket y «pasados» (entró por el otro lado y fue pleno).
+  const strike=r=>knocked(r)===10;
+  const pocketRolls=valid.filter(r=>clean(r.impactSide)!==crossSideValue);
+  const pocketStrikes=pocketRolls.filter(strike).length,crossStrikes=crosses.filter(strike).length;
+  // Bolos que quedan tras una entrada en pocket que no fue pleno (solo con anotación por bolos).
+  const leaveMap=new Map();for(const r of pocketRolls){if(strike(r)||byCount(r)||!Array.isArray(r.pins))continue;
+   const left=[1,2,3,4,5,6,7,8,9,10].filter(p=>!r.pins.includes(p));if(!left.length)continue;const k=left.join('-');leaveMap.set(k,(leaveMap.get(k)||0)+1)}
+  const leaves=[...leaveMap].map(([pins,n])=>({pins,n})).sort((a,b)=>b.n-a.n||a.pins.length-b.pins.length).slice(0,5);
+  const pct=(a,b)=>b?Math.round(100*a/b):null;
   return {hit,total:first.length,rate:first.length?Math.round(100*hit/first.length):null,
    cross:crosses.length,assumed:assumed.length,confirmed:explicit.length,excluded:excluded.length,
-   target,crossSide:crossSideValue,legacyHits};
+   target,crossSide:crossSideValue,legacyHits,
+   pocketStrikes,crossStrikes,strikes:pocketStrikes+crossStrikes,
+   pocketStrikeRate:pct(pocketStrikes,pocketRolls.length),crossStrikeRate:pct(crossStrikes,crosses.length),
+   crossShare:pct(crossStrikes,pocketStrikes+crossStrikes),
+   effective:hit+crossStrikes,effectiveRate:pct(hit+crossStrikes,first.length),leaves};
  }
  return Object.freeze({CHOICES,clean,pocketSide,crossSide,analyze});
 });

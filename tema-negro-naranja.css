@@ -402,3 +402,23 @@ html body .cc-credit{text-align:center;font-size:11px;color:#6e6e73!important}
 .lg-card{margin-top:12px}
 .lg-btn{white-space:nowrap}
 .lg-btn::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.6;margin-right:6px}
+/* 3.3.45 · Entradas y plenos (pocket y plenos pasados) */
+.pe-card{background:var(--rc-s2);border-radius:18px;padding:14px}
+.pe-card h3{margin:0 0 10px;font-size:16px;color:var(--rc-text)}
+.pe-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pe-kpis div{background:var(--rc-s1);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.pe-kpis b{font-size:20px;color:var(--rc-text)}
+.pe-kpis small{font-size:11px;color:var(--rc-muted);line-height:1.2}
+.pe-row{margin:10px 0}
+.pe-top{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--rc-text)}
+.pe-top small{color:var(--rc-muted);font-weight:400}
+.pe-bar{height:8px;border-radius:6px;background:var(--rc-s3);overflow:hidden;margin-top:5px}
+.pe-bar i{display:block;height:100%;border-radius:6px;background:var(--rc-acc)}
+.pe-cross .pe-bar i{background:#5ac8fa}
+.pe-out .pe-bar i{background:var(--rc-muted)}
+.pe-sub{display:block;color:var(--rc-muted);font-size:12px;margin-top:4px}
+.pe-note{margin:10px 0 0;color:var(--rc-text);font-size:14px}
+.pe-leaves{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--rc-muted)}
+.pe-leaves span{width:100%}
+.pe-leaves em{font-style:normal;background:var(--rc-s1);color:var(--rc-text);border-radius:10px;padding:5px 9px}
+.pe-leaves em b{color:var(--rc-acc2)}

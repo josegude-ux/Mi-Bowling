@@ -24,6 +24,11 @@ assert.deepEqual({hit:result.hit,total:result.total,cross:result.cross,assumed:r
 const left=M.analyze([r(1,1,all),r(2,1,all,{impactSide:'1-3'})],'zurdo');
 assert.equal(left.hit,1);assert.equal(left.cross,1);assert.equal(left.rate,50);
 assert.equal(M.analyze([], 'diestro').rate,null);
+// 3.3.45 · Plenos pasados
+{const no10=all.filter(x=>x!==10),pl=M.analyze([r(1,1,all),r(2,1,all),r(3,1,no10),r(4,1,no10),r(5,1,all,{impactSide:'1-2'}),r(6,1,[1,2,4,7],{impactSide:'1-2'}),r(7,1,[]),r(8,1,[],{pinDetail:'count',count:10})],'diestro');
+ assert.deepEqual([pl.hit,pl.cross,pl.excluded,pl.pocketStrikes,pl.crossStrikes,pl.strikes,pl.crossShare,pl.effective,pl.effectiveRate,pl.pocketStrikeRate,pl.crossStrikeRate],[5,2,1,3,1,4,25,6,75,60,50],'plenos pasados');
+ assert.deepEqual(pl.leaves,[{pins:'10',n:2}],'bolos que quedan tras pocket');
+ const z=M.analyze([r(1,1,all,{impactSide:'1-3'})],'zurdo');assert.deepEqual([z.cross,z.crossStrikes,z.pocketStrikes],[1,1,0],'zurdo: pleno pasado por 1-3')}
 const app=fs.readFileSync(path.join(root,'releases/catalogo-local-f1-fotos1/app.js'),'utf8');
 const compact=fs.readFileSync(path.join(root,'integracion/registro-compacto.js'),'utf8');
 const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
