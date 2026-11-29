@@ -142,10 +142,12 @@
  // 3.3.40 · Catálogo completo (datos y fotos de bowwwl.com, uso autorizado) en el almacén privado de Mi Bowling.
  // La lista y las fotos vistas se guardan en el móvil (CacheStorage) y funcionan sin conexión.
  const CAT_CACHE='mibowling-catalogo-v1',CAT_FOTOS='mibowling-catalogo-fotos-v1';let catLista=null,catProg=null;const fotoUrls=new Map();
+ // 3.3.41 · Si la ficha llega sin nombre (la web lo muestra como imagen), se usa el de la tabla técnica.
+ const conNombre=d=>d.map(b=>b&&!b.nombre&&b.extra&&b.extra.ball?{...b,nombre:b.extra.ball}:b);
  async function catalogoLista(forzar){if(catLista&&!forzar)return catLista;
-  if(!forzar){try{const c=await caches.open(CAT_CACHE),r=await c.match('lista.json');if(r){const d=await r.json();if(Array.isArray(d)&&d.length){catLista=d;return d}}}catch(e){}}
+  if(!forzar){try{const c=await caches.open(CAT_CACHE),r=await c.match('lista.json');if(r){const d=await r.json();if(Array.isArray(d)&&d.length){catLista=conNombre(d);return catLista}}}catch(e){}}
   if(!sesion())return catLista||[];
-  const data=await rpc('mibowling_catalogo_lista',{});catLista=Array.isArray(data)?data:[];
+  const data=await rpc('mibowling_catalogo_lista',{});catLista=conNombre(Array.isArray(data)?data:[]);
   try{const c=await caches.open(CAT_CACHE);await c.put('lista.json',new Response(JSON.stringify(catLista),{headers:{'Content-Type':'application/json'}}))}catch(e){}
   return catLista}
  async function catalogoFoto(path){if(!path)return '';if(fotoUrls.has(path))return fotoUrls.get(path);let blob=null;

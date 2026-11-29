@@ -48,7 +48,7 @@
  const shown=norm(searchText).includes(norm(query)),own=!!match&&!match.retired;
  const ref=root.MiBowlingFotosPrivadas.profile(p),image=photo(ref,i<4);
  const status=match?'<span class="arsenal-status'+(match.retired?' is-retired':'')+'">'+(match.retired?'Retirada':'Mía')+'</span>':'';
- const content='<span class="arsenal-image">'+(image||'<span class="arsenal-placeholder" aria-label="Sin fotografía">'+icon('info')+'</span>')+(image?'<span class="arsenal-photo-badge">'+icon('info')+'Foto oficial</span>':'')+'</span>'+status+'<strong class="arsenal-name">'+escape(p.model)+'</strong><span class="arsenal-brand">'+escape(p.brand)+'</span>'+(p.origin==='historical'?'<span class="arsenal-meta"><span title="'+escape(p.role)+'">'+escape(p.role)+'</span><span title="'+escape(p.oil)+'">'+escape(p.oil)+'</span></span>':'<span class="arsenal-meta"><span>Referencia fabricante</span></span>');
+ const content='<span class="arsenal-image">'+(image||'<span class="arsenal-placeholder" aria-label="Sin fotografía" data-cc-brand="'+escape(p.brand)+'" data-cc-model="'+escape(p.model)+'">'+icon('info')+'</span>')+(image?'<span class="arsenal-photo-badge">'+icon('info')+'Foto oficial</span>':'')+'</span>'+status+'<strong class="arsenal-name">'+escape(p.model)+'</strong><span class="arsenal-brand">'+escape(p.brand)+'</span>'+(p.origin==='historical'?'<span class="arsenal-meta"><span title="'+escape(p.role)+'">'+escape(p.role)+'</span><span title="'+escape(p.oil)+'">'+escape(p.oil)+'</span></span>':'<span class="arsenal-meta"><span>Referencia fabricante</span></span>');
  const target=p.origin==='official'?'<a class="arsenal-card-target" href="'+escape(p.sourceUrl)+'" target=_blank rel="noopener noreferrer" aria-label="'+escape((p.sourceType==='product'?'Ficha del fabricante':'Catálogo del fabricante')+': '+p.brand+' '+p.model)+'">'+content+'</a>':'<button type=button class="arsenal-card-target" aria-label="'+escape('Ver análisis: '+p.brand+' '+p.model)+'" onclick="'+action('profile',p.id)+'">'+content+'</button>';
  return '<article class="arsenal-model arsenal-catalog-card" data-search="'+escape(searchText)+'" data-brand="'+escape(p.brand)+'" data-owned="'+own+'" '+(!applies(p.brand,own)?'hidden ':'')+'style="'+(shown?'':'display:none')+'">'+target+addButton(p,match,true)+'</article>';
  }).join('');
@@ -69,7 +69,7 @@
  const facts=[['Núcleo',p.core],['RG · 15 lb',p.rg],['Diferencial · 15 lb',p.diff],['Cubierta',p.cover],['Aceite de partida',p.oil],['Longitud de patrón',p.length],['Función estimada',p.role]];
  const ref=root.MiBowlingFotosPrivadas.profile(p);
  const picture=unit?.photo||(unit&&p.id==='rhino')?'':photo(ref,true);
- return screen(headline+nav+intro+'<div class="card arsenal-detail">'+(picture?'<div class="arsenal-detail-image">'+picture+'</div>':'')+'<h2>'+escape(p.model)+'</h2><p class="arsenal-brand">'+escape(p.brand)+'</p><p class="arsenal-label">Análisis individual · orientativo</p>'+source(ref)+'<dl class="arsenal-detail-facts">'+facts.map(x=>'<div><dt>'+escape(x[0])+'</dt><dd>'+escape(x[1])+'</dd></div>').join('')+'</dl><h3>Reacción prevista</h3><p>'+escape(p.reaction)+'</p><h3>Compatibilidad y límites</h3><p>'+escape(p.warning)+'</p><h3>Complementos a probar</h3><p>'+escape(p.complements.map(id=>lib.profiles.find(q=>q.id===id)?.model||id).join(' · '))+'</p><h3>Taladro y superficie actual</h3><p class="hint">'+(unit&&unit.notes?escape(unit.notes):'Sin notas verificadas en Mis bolas. No se deduce el layout de una fotografía parcial.')+'</p></div><div class="arsenal-detail-actions">'+addButton(p,unit,false)+link('Volver al catálogo','catalog')+'</div>','detail');
+ return screen(headline+nav+intro+'<div class="card arsenal-detail">'+(picture?'<div class="arsenal-detail-image">'+picture+'</div>':unit?.photo||(unit&&p.id==='rhino')?'':'<div class="arsenal-detail-image arsenal-cc-slot" data-cc-brand="'+escape(p.brand)+'" data-cc-model="'+escape(p.model)+'" hidden></div>')+'<h2>'+escape(p.model)+'</h2><p class="arsenal-brand">'+escape(p.brand)+'</p><p class="arsenal-label">Análisis individual · orientativo</p>'+source(ref)+'<dl class="arsenal-detail-facts">'+facts.map(x=>'<div><dt>'+escape(x[0])+'</dt><dd>'+escape(x[1])+'</dd></div>').join('')+'</dl><h3>Reacción prevista</h3><p>'+escape(p.reaction)+'</p><h3>Compatibilidad y límites</h3><p>'+escape(p.warning)+'</p><h3>Complementos a probar</h3><p>'+escape(p.complements.map(id=>lib.profiles.find(q=>q.id===id)?.model||id).join(' · '))+'</p><h3>Taladro y superficie actual</h3><p class="hint">'+(unit&&unit.notes?escape(unit.notes):'Sin notas verificadas en Mis bolas. No se deduce el layout de una fotografía parcial.')+'</p></div><div class="arsenal-detail-actions">'+addButton(p,unit,false)+link('Volver al catálogo','catalog')+'</div>','detail');
  }
  if(ctx.mode==='compare'){
  const good=pick.filter(e=>e.profile),unknown=pick.filter(e=>!e.profile);
@@ -92,5 +92,18 @@
  }).join('');
  return screen(headline+nav+intro+'<div class="card"><h2>Guía de decisiones durante la competición</h2><p class="hint">Selecciona qué ocurre. El asistente solo propone las bolas que has marcado para '+escape(ctx.scope)+'.</p><div class="arsenal-choices">'+radios+'</div><div class="arsenal-recommend"><h3>Qué observar</h3><p>'+escape(problem.observe)+'</p><h3>Ajuste que probaría</h3><p>'+escape(problem.adjust)+'</p><h3>Bolas candidatas de tu selección</h3><p>'+(suggestions.length?escape(suggestions.map(e=>e.ball.brand+' '+e.ball.model).join(' → ')):'Ninguna coincidencia entre las bolas marcadas. Comprueba la selección o consulta el catálogo.')+'</p></div><p class="hint">No se cambia la bola automáticamente, ni se registra un lanzamiento.</p></div>');
  }
- root.MiBowlingArsenalView=Object.freeze({render,filter});
+ // 3.3.41 · Fotos del catálogo completo (nube privada) para los modelos locales que no tienen foto propia.
+ const ccBrand=s=>norm(String(s||'').replace(/\bbowling\b/ig,''));
+ const ccBase=s=>norm(String(s||'').replace(/\([^)]*\)/g,''));
+ function ccFind(list,brand,model){const b=ccBrand(brand),m=norm(model),same=list.filter(x=>ccBrand(x.marca)===b&&x.foto);
+  return same.find(x=>norm(x.nombre)===m)||same.find(x=>ccBase(x.nombre)===m)||null}
+ async function hydrate(){const C=root.MiBowlingNube&&root.MiBowlingNube.catalogo;if(!C||typeof document==='undefined')return 0;
+  const slots=[...document.querySelectorAll('[data-cc-brand]:not([data-cc-done])')];if(!slots.length)return 0;
+  let list=[];try{list=await C.lista()}catch(e){return 0}if(!list||!list.length)return 0;let n=0;
+  await Promise.all(slots.map(async el=>{el.setAttribute('data-cc-done','1');const hit=ccFind(list,el.dataset.ccBrand,el.dataset.ccModel);if(!hit)return;
+   let url='';try{url=await C.foto(hit.foto)}catch(e){}if(!url||!el.isConnected)return;
+   const img=document.createElement('img');img.src=url;img.alt=el.dataset.ccBrand+' '+el.dataset.ccModel;img.loading='lazy';img.className='arsenal-cc-photo';
+   if(el.classList.contains('arsenal-cc-slot')){el.appendChild(img);el.hidden=false}else{el.replaceWith(img)}n++}));
+  return n}
+ root.MiBowlingArsenalView=Object.freeze({render,filter,hydrate,_ccFind:ccFind});
 })(typeof window==='undefined'?globalThis:window);
