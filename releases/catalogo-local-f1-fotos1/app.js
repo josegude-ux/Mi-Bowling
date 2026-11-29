@@ -1,6 +1,6 @@
 'use strict';
 /* Mi Bowling · versión analítica local. Sin dependencias ni cuentas. */
-const APP_VERSION='3.3.47-prueba';
+const APP_VERSION='3.3.48-prueba';
 const KEY='mi-bowling-analitica-v2', OLDKEY='mi-bowling-v1';
 const PINS=[1,2,3,4,5,6,7,8,9,10], RACK=[[7,8,9,10],[4,5,6],[2,3],[1]];
 const $=id=>document.getElementById(id);
@@ -593,9 +593,11 @@ function guardarClasificacionParejasPdf(){
  const day=$('parejas-pdf-day')?.value,game=Number($('parejas-pdf-game')?.value),cat=$('parejas-pdf-category')?.value;
  const s=P.sameDay(db.sessions,day);
  if(!s)return alert('Primero prepara esa jornada del torneo; no se creará una sesión automáticamente.');
- const rows=Array.from(document.querySelectorAll('[data-parejas-pdf-row]')).filter(row=>row.querySelector('[data-field="include"]')?.checked).map(row=>({
+ const trs=Array.from(document.querySelectorAll('[data-parejas-pdf-row]')).filter(row=>row.querySelector('[data-field="include"]')?.checked);
+ trs.forEach(tr=>tr.classList.remove('pp-bad'));
+ const rows=trs.map(row=>({
   pos:Number(row.querySelector('[data-field="pos"]')?.value),team:row.querySelector('[data-field="team"]')?.value||'',
-  cat:row.querySelector('[data-field="cat"]')?.value||null,bolos:Number(row.querySelector('[data-field="bolos"]')?.value)
+  cat:row.querySelector('[data-field="cat"]')?.value||null,bolos:(v=>v===''?'':Number(v))(row.querySelector('[data-field="bolos"]')?.value??'')
  }));
  try{
   C.validateRows(rows,cat);
@@ -603,6 +605,12 @@ function guardarClasificacionParejasPdf(){
   parejasPdfDraft=null;parejasPdfError='';render();
  }catch(e){
   const messages={CATEGORIA_OBLIGATORIA:'Selecciona 2.ª o 3.ª masculina.',IDENTIFICAR_CELTA_XUNTA:'Confirma exactamente una fila CELTA XUNTA en nuestra categoría.',CATEGORIA_INCOMPLETA:'No hay suficientes equipos identificados en esa categoría.',POSICION_DUPLICADA:'Hay posiciones duplicadas dentro de una categoría.',REVISAR_FILA:'Revisa posiciones, categorías y bolos (0–7200).',PDF_YA_GUARDADO:'Este mismo PDF ya está registrado para esta jornada y partida.',LIMITE_VERSIONES:'Se alcanzó el límite de versiones del torneo.'};
+  // 3.3.48 · Señalar la fila exacta que falla.
+  const tr=Number.isInteger(e.row)?trs[e.row]:null;
+  if(tr){tr.classList.add('pp-bad');const field={categoria:'cat',bolos:'bolos',posicion:'pos',duplicada:'pos',nombre:'team'}[e.reason]||'pos';tr.scrollIntoView({block:'center'});
+   const why={categoria:'falta la categoría (2.ª o 3.ª)',bolos:'los bolos están vacíos o fuera de 0–7200',posicion:'la posición no es válida',duplicada:'la posición está repetida en esa categoría',nombre:'falta el nombre'}[e.reason]||'revisa los datos';
+   alert('Fila '+(Number(tr.dataset.parejasPdfRow)+1)+' «'+(rows[e.row].team||'sin nombre')+'»: '+why+'. Corrígela o desmárcala en «Incl.» si no es una pareja.');
+   setTimeout(()=>tr.querySelector('[data-field="'+field+'"]')?.focus(),50);return}
   alert(messages[e.message]||'No se pudo guardar de forma segura. No se ha modificado el registro anterior.');
  }
 }

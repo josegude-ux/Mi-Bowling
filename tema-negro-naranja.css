@@ -458,3 +458,6 @@ html body .cc-credit{text-align:center;font-size:11px;color:#6e6e73!important}
 .g-seasons .chip{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--rc-line);background:var(--rc-s1);color:var(--rc-text)}
 .g-seasons .chip.active{background:var(--rc-acc);border-color:var(--rc-acc);color:#111}
 .g-cal{color:var(--rc-text)!important}
+/* 3.3.48 · Fila con error en la revisión de clasificación de parejas */
+tr.pp-bad td{background:#ff453a22!important}
+tr.pp-bad .input{border-color:#ff453a!important}
