@@ -50,7 +50,7 @@ const SEED={version:2,hand:'diestro',balls:[{id:'b1',brand:'Storm',model:'Phaze'
   // 1. Login y primera copia
   let {ctx,p,errs}=await nuevo(SEED);const original=await snap(p);
   console.log('Historial ficticio:',sessions.length,'sesiones ·',(original.length/1024/1024).toFixed(2),'MB sin comprimir');
-  await p.evaluate(()=>go('ajustes'));await p.waitForSelector('#nube-email');
+  await p.evaluate(()=>(setOpen.add('copias'),go('ajustes')));await p.waitForSelector('#nube-email');
   await p.fill('#nube-email','jose@example.test');await p.fill('#nube-pass','mal');await p.click('#nube-card button[type=submit]');
   await p.waitForSelector('#nube-card .nube-err');assert.match(await p.textContent('#nube-card .nube-err'),/incorrectos/);
   await p.fill('#nube-pass','clave-jose');await p.click('#nube-card button[type=submit]');
@@ -67,7 +67,7 @@ const SEED={version:2,hand:'diestro',balls:[{id:'b1',brand:'Storm',model:'Phaze'
   await p.evaluate(()=>MiBowlingNube._test.copiar(false));assert.equal(COPIAS.length,2,'Cambio → copia nueva');
   const modificado=await snap(p);
   // 3. Restaurar la copia anterior desde la lista
-  await p.evaluate(()=>go('ajustes'));await p.click('text=Ver copias y restaurar');await p.waitForSelector('.nube-lista .list-item:nth-child(2)');
+  await p.evaluate(()=>(setOpen.add('copias'),go('ajustes')));await p.click('text=Ver copias y restaurar');await p.waitForSelector('.nube-lista .list-item:nth-child(2)');
   await p.evaluate(()=>{window.__antes=1});await p.click('.nube-lista .list-item:nth-child(2) button');
   await p.waitForFunction(()=>!window.__antes&&!!window.MiBowlingCatalogoLocal,null,{timeout:60000});
   assert.equal(await snap(p),original,'Restaurado exactamente el estado anterior');
@@ -76,7 +76,7 @@ const SEED={version:2,hand:'diestro',balls:[{id:'b1',brand:'Storm',model:'Phaze'
   await ctx.close();
   // 4. iPhone nuevo, vacío: entrar y recuperar la última copia
   ({ctx,p,errs}=await nuevo(null));
-  await p.evaluate(()=>go('ajustes'));await p.fill('#nube-email','jose@example.test');await p.fill('#nube-pass','clave-jose');await p.click('#nube-card button[type=submit]');
+  await p.evaluate(()=>(setOpen.add('copias'),go('ajustes')));await p.fill('#nube-email','jose@example.test');await p.fill('#nube-pass','clave-jose');await p.click('#nube-card button[type=submit]');
   await p.waitForSelector('#nube-card .nube-ok',{timeout:60000});
   await p.click('text=Ver copias y restaurar');await p.waitForSelector('.nube-lista .list-item');
   const n=await p.locator('.nube-lista .list-item').count();
@@ -86,7 +86,7 @@ const SEED={version:2,hand:'diestro',balls:[{id:'b1',brand:'Storm',model:'Phaze'
   assert.equal(await p.evaluate(()=>db.sessions.length),300,'iPhone nuevo con todo el historial');
   assert.deepEqual(errs,[]);await ctx.close();
   // 5. Otra persona no ve las copias de Jose
-  ({ctx,p}=await nuevo(null));await p.evaluate(()=>go('ajustes'));await p.fill('#nube-email','irene@example.test');await p.fill('#nube-pass','clave-irene');await p.click('#nube-card button[type=submit]');
+  ({ctx,p}=await nuevo(null));await p.evaluate(()=>(setOpen.add('copias'),go('ajustes')));await p.fill('#nube-email','irene@example.test');await p.fill('#nube-pass','clave-irene');await p.click('#nube-card button[type=submit]');
   await p.waitForSelector('#nube-card .nube-ok',{timeout:60000});const deIrene=await p.evaluate(async()=>(await MiBowlingNube._test.listar()).length);
   assert.equal(deIrene,1,'Irene solo ve su propia copia');await ctx.close();
   console.log(`NUBE PASS · login, contraseña incorrecta, cifrado+gzip, ${n} copias, sin duplicados, restaurar, iPhone nuevo, separación por usuario, servidor sin texto en claro.`);

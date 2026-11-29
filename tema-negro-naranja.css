@@ -366,3 +366,16 @@ html body .cc-credit{text-align:center;font-size:11px;color:#6e6e73!important}
 .imp-card .imp-pick{display:flex;width:100%;justify-content:center;align-items:center;min-height:48px}
 .imp-help,.imp-help summary{background:transparent!important}
 .imp-help summary{color:var(--rc-acc)!important;font-weight:600}
+/* 3.3.43 · Ajustes agrupados */
+.set-groups{display:flex;flex-direction:column;gap:12px}
+.set-group{background:var(--rc-s1)!important;border-radius:20px;overflow:hidden;border:0}
+.set-group>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px;min-height:64px;cursor:pointer;background:transparent!important}
+.set-group>summary::-webkit-details-marker{display:none}
+.set-sum{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.set-sum strong{font-size:17px;color:var(--rc-text)}
+.set-sum small{color:var(--rc-muted);font-size:13px}
+.set-chev{font-size:26px;line-height:1;color:var(--rc-acc);transition:transform .2s}
+.set-group[open] .set-chev{transform:rotate(90deg)}
+.set-body{padding:0 16px 8px}
+.set-body>.card{background:transparent!important;border:0;border-top:1px solid var(--rc-line);border-radius:0;box-shadow:none;margin:0;padding:14px 0}
+.set-body>.card h2,.set-body>.card strong:first-child{font-size:15px}

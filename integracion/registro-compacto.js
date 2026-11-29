@@ -233,7 +233,7 @@ body.rc-open{overflow:hidden}
  function settingsCard(){
   return `<div class="card" id="rc-settings"><h2>Registro de partidas</h2><p class="hint">Registro en una sola pantalla: bolos en pie, cantidad o solo la puntuación final. Las partidas por cantidad o solo puntuación cuentan para media y mejores marcas, pero no para el análisis de bolos, pocket o splits.</p><label class="switch"><input type="checkbox" id="rc-toggle" ${enabled()?'checked':''} onchange="MiBowlingRegistroCompacto.setEnabled(this.checked)"> Usar el registro nuevo</label><label class="field" for="rc-mode-def">Forma de anotar por defecto</label><select class="input" id="rc-mode-def" onchange="MiBowlingRegistroCompacto.chooseDefault(this.value,true)"><option value="" ${defaultMode()?'':'selected'}>Preguntar la primera vez</option>${MODES.map(m=>`<option value="${m}" ${defaultMode()===m?'selected':''}>${MODE_NAME[m]}</option>`).join('')}</select></div>`;
  }
- const api={
+ const api={defaultMode:()=>defaultMode(),
   PREF,MODE,active,render,classicBar,settingsCard,syncBody,enabled,
   setEnabled(on){put(PREF,on?null:'0');classicGameId=null},
   classic(){sheet=null;classicGameId=currentGameId();rerender()},

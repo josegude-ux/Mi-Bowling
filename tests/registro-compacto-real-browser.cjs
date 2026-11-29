@@ -115,10 +115,10 @@ const shot=async(page,name)=>{if(shots)await page.screenshot({path:path.join(sho
    await page.setViewportSize({width:390,height:844});
   }
   // 12. Desactivar en Ajustes → registro clásico.
-  await page.click('[aria-label="Salir del registro"]');await page.evaluate(()=>go('ajustes'));await page.uncheck('#rc-toggle');
+  await page.click('[aria-label="Salir del registro"]');await page.evaluate(()=>(setOpen.add('juego'),go('ajustes')));await page.uncheck('#rc-toggle');
   assert.equal(await page.evaluate(p=>localStorage.getItem(p),PREF),'0');
   await page.evaluate(()=>openSession('s-now'));assert.equal(await page.$('.rc-root'),null);assert(await page.$('.registry-v4'));
-  await page.evaluate(()=>go('ajustes'));await page.check('#rc-toggle');
+  await page.evaluate(()=>(setOpen.add('juego'),go('ajustes')));await page.check('#rc-toggle');
   assert.deepEqual(errors,[],'Sin errores de JavaScript');
   await ctx.close();
   // 13. Service worker: 61 recursos verificados por SHA-256.
@@ -126,7 +126,7 @@ const shot=async(page,name)=>{if(shots)await page.screenshot({path:path.join(sho
   await p2.goto(base);await p2.waitForFunction(()=>!!window.MiBowlingCatalogoLocal,null,{timeout:20000});
   const sw=await p2.evaluate(async()=>{const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,rej)=>setTimeout(()=>rej(Error('SW no activado')),30000))]);
    const a=reg.active;if(a.state!=='activated')await new Promise(res=>a.addEventListener('statechange',()=>{if(a.state==='activated')res()}));
-   const names=await caches.keys();const c=await caches.open(names.find(n=>n.includes('v3340-catalogo-completo-v3341-fotos-catalogo-local-v3342-importador-unico')));return (await c.keys()).length});
+   const names=await caches.keys();const c=await caches.open(names.find(n=>n.includes('v3340-catalogo-completo-v3341-fotos-catalogo-local-v3342-importador-unico-v3343-ajustes-agrupados')));return (await c.keys()).length});
   assert.equal(sw,75);console.log('RC SERVICE WORKER PASS · 75/75 SHA-256');
   await ctx2.close();
   console.log('REGISTRO TRES MODOS PASS · bolos, cantidad, solo puntuación, split, bolas strike/spare, corregir, estadísticas, formato conservado, historial intacto.');
