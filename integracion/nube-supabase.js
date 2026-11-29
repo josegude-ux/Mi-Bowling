@@ -139,9 +139,29 @@
    else if(!f&&local){await rpc('mibowling_guardar_recurso',{p_nombre:'fotos-v1',p_contenido:local,p_huella:hl});fotosMsg='Fotos compartidas en la nube.'}
   }catch(e){fotosMsg=/No autorizado/.test(String(e&&e.message))?'Las fotos se compartirán tras la primera copia en la nube.':''}finally{fotosOcupado=false}}
  window.addEventListener('mibowling-fotos-importadas',()=>fotosSync(true));
+ // 3.3.40 · Catálogo completo (datos y fotos de bowwwl.com, uso autorizado) en el almacén privado de Mi Bowling.
+ // La lista y las fotos vistas se guardan en el móvil (CacheStorage) y funcionan sin conexión.
+ const CAT_CACHE='mibowling-catalogo-v1',CAT_FOTOS='mibowling-catalogo-fotos-v1';let catLista=null,catProg=null;const fotoUrls=new Map();
+ async function catalogoLista(forzar){if(catLista&&!forzar)return catLista;
+  if(!forzar){try{const c=await caches.open(CAT_CACHE),r=await c.match('lista.json');if(r){const d=await r.json();if(Array.isArray(d)&&d.length){catLista=d;return d}}}catch(e){}}
+  if(!sesion())return catLista||[];
+  const data=await rpc('mibowling_catalogo_lista',{});catLista=Array.isArray(data)?data:[];
+  try{const c=await caches.open(CAT_CACHE);await c.put('lista.json',new Response(JSON.stringify(catLista),{headers:{'Content-Type':'application/json'}}))}catch(e){}
+  return catLista}
+ async function catalogoFoto(path){if(!path)return '';if(fotoUrls.has(path))return fotoUrls.get(path);let blob=null;
+  try{const c=await caches.open(CAT_FOTOS),r=await c.match('/'+path);if(r)blob=await r.blob()}catch(e){}
+  if(!blob){if(!sesion())return '';const r=await fetch(API+'/storage/v1/object/authenticated/mibowling-catalogo/'+path.split('/').map(encodeURIComponent).join('/'),{headers:{apikey:KEY,Authorization:'Bearer '+await token()}});if(!r.ok)return '';blob=await r.blob();
+   try{const c=await caches.open(CAT_FOTOS);await c.put('/'+path,new Response(blob,{headers:{'Content-Type':blob.type||'image/png'}}))}catch(e){}}
+  const u=URL.createObjectURL(blob);fotoUrls.set(path,u);return u}
+ async function catalogoFotoBlob(path){const u=await catalogoFoto(path);if(!u)return null;return (await fetch(u)).blob()}
+ async function catalogoDescargar(onProg){if(catProg)return catProg;catProg={page:0,last:null,filas:0,fotos:0,error:''};const prog=catProg;
+  try{let page=0,last=0;do{const r=await fetch(API+'/functions/v1/mibowling-catalogo',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Authorization:'Bearer '+await token()},body:JSON.stringify({page})});
+    const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||('HTTP '+r.status));last=Math.max(last,d.last||0);Object.assign(prog,{page,last,filas:prog.filas+(d.filas||0),fotos:prog.fotos+(d.fotos||0)});onProg&&onProg({...prog});page++}while(page<=last);
+   await catalogoLista(true)}catch(e){prog.error=/No autorizado/.test(e.message)?'Haz antes una copia en la nube para activar el acceso.':e.message;onProg&&onProg({...prog})}finally{catProg=null}
+  return prog}
  // Revisión periódica y al volver a la app: copia si hubo cambios
  setInterval(()=>{if(sesion())copiar(false).catch(()=>{})},REVISION_MS);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&timer){clearTimeout(timer);timer=null;copiar(false).catch(()=>{})}});
  window.addEventListener('load',()=>{const e=estado();if(sesion()&&(!e.ultima||Date.now()-new Date(e.ultima).getTime()>MAX_EDAD_MS))programar();if(sesion())setTimeout(()=>fotosSync(),1500)});
- window.MiBowlingNube=Object.freeze({settingsCard,programar,ui,fotosSync,fotosMsg:()=>fotosMsg,_test:{copiar,fotosSync,listar,restaurar,entrar,salir,sesion,estado}});
+ window.MiBowlingNube=Object.freeze({settingsCard,programar,ui,fotosSync,fotosMsg:()=>fotosMsg,catalogo:Object.freeze({lista:catalogoLista,foto:catalogoFoto,fotoBlob:catalogoFotoBlob,descargar:catalogoDescargar,activo:()=>!!sesion()}),_test:{copiar,fotosSync,listar,restaurar,entrar,salir,sesion,estado}});
 })();
