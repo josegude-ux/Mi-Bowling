@@ -43,6 +43,9 @@ const seed={version:2,hand:'diestro',balls:[{id:'x',brand:'Marca Ficticia',model
   await page.getByRole('button',{name:'Revisar entradas 1–2'}).click();
   let first=page.locator('.pocket-review-game input[data-frame="1"]').first();
   await first.check();p=await stats();assert.deepEqual([p.hit,p.total,p.cross,p.assumed],[9,10,1,9]);
+  assert.deepEqual([p.crossStrikes,p.effective],[p.crossStrikes,p.hit+p.crossStrikes]);await page.waitForSelector('.pe-card');
+  {const t=await page.textContent('.pe-card');assert.match(t,/Plenos pasados/);assert.match(t,/Pasada 1–2/);assert.match(t,/Pocket \+ pasados/)}
+  await page.locator('.pe-card').scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/pe-card.png'});
   let data=await read();
   assert.equal(data.sessions[0].games[0].rolls[0].impactSide,'1-2','Cruce guardado en primer tiro');
   assert.deepEqual(data.sessions[0].games[0].rolls[0].pins,ALL,'Puntuación/pins inalterados');
