@@ -29,7 +29,7 @@ const srv=http.createServer((q,r)=>{let rel=decodeURIComponent(new URL(q.url,'ht
   await p.waitForSelector('.lg-card:has-text("Otros sitios") .lg-waze');assert.match(await p.getAttribute('.lg-card:has-text("Otros sitios") .lg-waze','href'),/q=Pizzer%C3%ADa%20Roma%2C%20R%C3%BAa/);
   // Calendario: resumen con enlaces y reserva
   await p.click('button:text-is("Volver")');await p.waitForSelector(`.calendar-official:has-text(${JSON.stringify(ev.title)}) .lg-cal .lg-waze`);
-  const cal=await p.textContent(`.calendar-official:has-text(${JSON.stringify(ev.title)}) .lg-cal`);assert.match(cal,/Hotel Bahía/);assert.match(cal,/Reserva RES-77/);assert.match(cal,/Ubicaciones y notas/);
+  const cal=await p.textContent(`.calendar-official:has-text(${JSON.stringify(ev.title)}) .lg-cal`);assert.match(cal,/Hotel Bahía/);assert.match(cal,/Reserva RES-77/);assert.match(cal,/Ubicaciones, notas y gastos/);
   await p.screenshot({path:'/tmp/lg-cal.png',fullPage:true});
   // Persistencia
   await p.reload();await p.waitForFunction(()=>typeof go==='function'&&!!window.MiBowlingEscritura,null,{timeout:30000});

@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),G=require('../integracion/gastos.js');
+assert.equal(G.parse('12,5'),1250);assert.equal(G.parse('12.50'),1250);assert.equal(G.parse('1.234,56 €'),123456);assert.equal(G.parse('1.234'),123400);assert.equal(G.parse('85'),8500);
+assert.equal(G.parse(''),null);assert.equal(G.parse('abc'),null);assert.equal(G.parse('-3'),null);assert.equal(G.parse('0,1'),10);
+assert.match(G.fmt(1250),/12,50/);assert.equal(G.input(1250),'12,50');
+const r=G.resumen([{cat:'hotel',cents:12000,paga:'yo'},{cat:'gasolina',cents:4550,paga:'adelanto'},{cat:'inscripcion',cents:3000,paga:'club'},{cat:'comida',cents:1800,paga:'adelanto',cobrado:true},{cat:'zz',cents:100,paga:'raro'}]);
+assert.deepEqual([r.n,r.total,r.propio,r.club,r.clubDirecto,r.adelantos,r.pendiente,r.cobrado,r.desembolsado],[5,21450,12100,9350,3000,6350,4550,1800,18450]);
+assert.equal(r.porCat.otros,100);assert.equal(G.clean({paga:'yo',cobrado:true}).cobrado,false);
+assert.equal(G.temporada('2026-11-29'),'2026-2027');assert.equal(G.temporada('2027-05-02'),'2026-2027');assert.equal(G.temporada('2027-09-01'),'2027-2028');
+console.log('gastos: OK');
