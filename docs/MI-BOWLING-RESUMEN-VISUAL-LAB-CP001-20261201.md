@@ -1,0 +1,6 @@
+# MI BOWLING · MI-BOWLING-RESUMEN-VISUAL-LAB-CP001-20261201
+Base main c4573806b9ac77dde6847b8f1d3468f8c3feebd7 (3.3.48-prueba). Candidato LAB 3.3.49-prueba.
+- Estadísticas > Resumen y detalle de jornada: resumen nuevo, vista compacta modal, exportaciones PNG/PDF A4 horizontal localmente. Conserva métricas, gráficos, revisión pocket y exportación de marcadores anteriores.
+- Filtros: entrenamiento/oficial, periodo, bola; jornadas excluidas de estadísticas conservan la exclusión. Totales de puntuación incluyen partidas sin detalle; strikes/spares/splits usan agregado exacto existente; pocket utiliza estimación acordada y carry = pocketStrikeRate. Top cinco de oportunidades de spare, incluye bolo suelto; posiciones desconocidas no se inventan. Últimas 12 puntuaciones por fecha, los totales cubren todo el filtro.
+- Sin cambios de almacenamiento, escritura, fotografías, Supabase, histórico o main. 78 recursos SW; caché anterior preservada. Solo cambia versión, marcador y conteo de pruebas históricas, no lógica.
+- Validación: 30 aserciones de dominio PASS en V8 sobre módulos remotos exactos; sintaxis JS de la integración y suite navegador verificada. Pruebas Chromium/WebKit, regresiones, 78/78 hashes y Safari físico pendientes de resultado comprobado. NO GO producción. No despliegue.
