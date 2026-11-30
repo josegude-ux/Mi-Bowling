@@ -1,0 +1,36 @@
+name: MI BOWLING - Resumen visual LAB
+on:
+  push:
+    branches: [lab/resumen-visual-compacto-20261201]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resumen-ficticio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dominio, sintaxis y hashes existentes
+        run: |
+          node --check releases/catalogo-local-f1-fotos1/app.js
+          node --check integracion/resumen-visual.js
+          node tests/resumen-visual.test.cjs
+          node tests/cp030-retired-lab.cjs
+      - name: Instalar Chromium WebKit
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Chromium
+        run: node tests/resumen-visual-browser.cjs
+      - name: WebKit
+        run: BOWLING_BROWSER=webkit node tests/resumen-visual-browser.cjs
+      - name: Regresión registro y marcadores
+        run: |
+          node tests/registro-compacto-real-browser.cjs
+          node tests/marcador-pdf-browser.cjs
