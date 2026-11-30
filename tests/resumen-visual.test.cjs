@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),M=require('../integracion/resumen-visual.js'),P=require('../integracion/pocket-entrada-real.js');
+const totals=[173,222,223,181,228,203,170,269,288,246],pins=[1,2,3,4,5,6,7,8,9,10];
+const first=[{frame:1,ball:1,pins},{frame:2,ball:1,pins:pins.filter(p=>p!==10)},{frame:3,ball:1,pins:[]},{frame:4,ball:1,pins:[2,3,4]},{frame:5,ball:1,pins,impactSide:'1-2'}];
+const a={totals,scoreGames:totals.map(()=>({_session:{date:'2026-11-28'}})),games:[{}],avg:220.3,first,strikes:first.filter(r=>r.pins.length===10),opportunities:[{left:[10],converted:true},{left:[10],converted:false},{left:[7,10],converted:false},{left:[7],converted:true}],spare:2};
+const p=P.analyze(first,'diestro'),before=JSON.stringify(a),r=M.build(a,p,x=>x.join('-')==='7-10','FICTICIO <script>');
+assert.equal(r.count,10);assert.equal(r.sum,2203);assert.equal(r.avg,220.3);assert.equal(r.over200,7);assert.equal(r.best,288);assert.equal(r.worst,170);
+assert.equal(r.metrics[0].rate,40);assert.equal(r.metrics[1].rate,50);assert.equal(r.pocket.rate,40);assert.equal(r.carry.rate,50);assert.equal(r.leaves[0].n,2);assert.equal(r.leaves[0].rate,50);assert.equal(JSON.stringify(a),before);assert(!M.html(r).includes('<script>'));
+const empty=M.build({...a,totals:[],scoreGames:[],games:[],first:[],strikes:[],opportunities:[],spare:0,avg:0},{hit:0,total:0},()=>false,'Vacío');
+assert.equal(empty.avg,null);assert.equal(empty.metrics[0].rate,null);assert.equal(empty.carry.rate,null);assert.equal(empty.leaves.length,0);
+const long=M.build({...a,totals:Array.from({length:30},(_,i)=>i),scoreGames:Array.from({length:30},()=>({_session:{date:'2026-11-28'}})),avg:14.5},p,()=>false,'Todas');assert.equal(long.chart.length,12);assert.equal(long.count,30);assert.equal(long.chart[0],18);
+const zero=M.build({...a,totals:[0],scoreGames:[{}],games:[],first:[],strikes:[],opportunities:[],spare:0,avg:0},{hit:0,total:0},()=>false,'Solo puntuación');
+assert.equal(zero.avg,0);assert.equal(zero.count,1);assert.equal(zero.sum,0);assert.equal(zero.metrics[2].rate,null);
+const many=M.build({...a,opportunities:[{left:[7,10],converted:false},{left:[10,7],converted:true},...Array.from({length:6},(_,i)=>({left:[i+2],converted:false}))],spare:1},p,()=>false,'Top');assert.equal(many.leaves.length,5);assert.equal(many.leaves[0].n,2);assert.equal(many.leaves[0].rate,50);
+const chron=M.build({...a,totals:[200,150],scoreGames:[{_session:{date:'2026-11-29'}},{_session:{date:'2026-11-28'}}],avg:175},p,()=>false,'Cronología');assert.equal(chron.chart.join(','),'150,200');
+const split=M.build({...a,first:[{pins:pins.filter(n=>n!==7&&n!==10)}],strikes:[]},p,x=>x.join('-')==='7-10','Split');assert.equal(split.metrics[2].rate,100);
+console.log('RESUMEN VISUAL PASS: totales, tasas, pocket, carry, top, cobertura vacía, cero, cronología, split, límite gráfico, escape, inmutabilidad');
