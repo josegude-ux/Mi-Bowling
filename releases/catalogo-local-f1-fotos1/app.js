@@ -372,6 +372,12 @@ function chooseCalendarDay(value){
  calendarSelected=value;
  render();
 }
+function fgbQualificationCard(){
+ const P=globalThis.BOWLING_FGB_PROGRESS;if(!P)return '';
+ const r=P.calculate(officialCalendarEvents(),db.sessions,complete),names={coruna:'Santa Cristina',vigo:'Arenal · Vigo',vilagarcia:'Vilagarcía'};
+ const row=(k,mode)=>{const a=r[mode][k],m=P.minimum[k];return '<li><span class="fb-who">'+names[k]+'</span><span class="fb-num"><strong>'+a.games+'/'+m.games+' partidas</strong>'+(mode==='master'?'<small>'+a.tournaments+'/'+m.tournaments+' torneos</small>':'')+'</span></li>'};
+ return '<details class="card fb-card"><summary><strong>Máster y Selección Galega</strong> · '+r.total+'/38 partidas</summary><p class="hint">Seguimiento orientativo de tus partidas gallegas completas, identificadas por fecha, bolera y nombre del torneo. No es una clasificación oficial.</p><h3>Máster · mínimos antes del Máster</h3><ul class="fb-list">'+Object.keys(names).map(k=>row(k,'master')).join('')+'</ul><p class="hint">'+(r.masterMinimum?'Mínimos locales registrados.':'Mínimos locales pendientes.')+' Plazas: 20 hombres y 12 mujeres, con posibles renuncias y excepciones de la FGB.</p><h3>Selección · '+r.total+'/38 partidas</h3><ul class="fb-list">'+Object.keys(names).map(k=>row(k,'selection')).join('')+'</ul><p class="hint">Máster: '+(r.masterGames?r.masterGames+' partida(s) registrada(s)':'participación no registrada')+'. '+(r.selectionMinimum?'Mínimos locales registrados.':'Mínimos locales pendientes.')+' La FGB confirma validez y clasificación.</p>'+(r.review?'<p class="hint">'+r.review+' sesión(es) oficial(es) en fechas gallegas sin coincidencia inequívoca; no computadas. Revisa nombre y bolera en el historial.</p>':'')+'<p class="hint">No se suman entrenamientos, competiciones nacionales ni clasificaciones importadas; se evita el doble conteo.</p></details>';
+}
 function calendarView(){
  const [year,month]=calendarMonth.split('-').map(Number);
  const daysInMonth=new Date(Date.UTC(year,month,0)).getUTCDate();
@@ -388,6 +394,7 @@ function calendarView(){
  const selectedCompetitions=selected?filteredCompetitions.filter(event=>calendarEventOnDay(event,selected)):[];
  const gallego=monthCompetitions.filter(e=>e.category==='gallego').length,nacional=monthCompetitions.filter(e=>e.category==='nacional').length;
  let html=head('Calendario','Consulta tus partidas y las competiciones gallegas y nacionales de la temporada 2026-2027.',`<span class="cal-head-actions"><button class="btn outline" onclick="lgEvent='';lgEdit=null;go('lugares')">Lugares</button><button class="btn outline" onclick="go('importar')">Importar PDF</button></span>`);
+ html+=fgbQualificationCard();
  html+='<section class="calendar-panel" aria-label="Calendario de partidas y competiciones">';
  html+='<div class="calendar-monthbar"><button type="button" class="calendar-chevron" aria-label="Mes anterior" onclick="changeCalendarMonth(-1)">‹</button><h2>'+esc(monthLabel.charAt(0).toUpperCase()+monthLabel.slice(1))+'</h2><button type="button" class="calendar-chevron" aria-label="Mes siguiente" onclick="changeCalendarMonth(1)">›</button></div>';
  html+='<div class="calendar-summary">'+records.length+' sesión(es) registrada(s) este mes</div>';
@@ -427,7 +434,7 @@ function calendarView(){
   html+='<article class="calendar-official '+(event.category==='gallego'?'calendar-official-gallego':'calendar-official-nacional')+(event.confirmed?' calendar-official-confirmed':'')+'"><div><span class="calendar-category">'+(event.category==='gallego'?'Gallego':'Nacional')+'</span><strong>'+esc(event.title)+'</strong><small>'+esc(span)+' · '+esc(where)+'</small>'+(event.confirmed?(event.changed?'<small class="calendar-changed">'+esc(event.changed)+'</small>':'')+'<details class="calendar-more"><summary>Horario y detalles</summary>'+(event.details||[]).map(d=>'<small class="calendar-detail">'+esc(d)+'</small>').join('')+'</details><a class="calendar-circular" href="'+esc(event.url)+'" target="_blank" rel="noopener">'+esc(event.source)+' ↗</a>':'')+(event.id==='FGB-2627-10'?'<button type="button" class="btn outline" onclick="abrirTorneoParejas()">Preparar mi torneo · 6+6</button>':'')+fbCalendarBlock(event,selected)+lgCalendarBlock(event)+'</div><span class="calendar-provisional'+(event.confirmed?' calendar-confirmed':'')+'">'+(event.confirmed?'Oficial':'Provisional')+'</span></article>';
  }
  html+='</section>';
- html+='<p class="calendar-source">Fuente: Federación Galega de Bolos · calendario provisional de 17/07/2026. Las fechas pueden cambiar. No son inscripciones ni partidos creados en tu historial.</p>';
+ html+='<p class="calendar-source">Fuente: Federación Galega de Bolos · calendario provisional de 18/11/2026. Las fechas pueden cambiar. No son inscripciones ni partidos creados en tu historial.</p>';
  html+='<div class="calendar-actions"><button type="button" class="btn outline" onclick="go(\'nueva\')">+ Nueva partida</button><button type="button" class="btn outline" onclick="go(\'bolas\')">Mis bolas</button><button type="button" class="btn outline" onclick="go(\'federacion\')">Resultados oficiales</button></div>';
  return html;
 }
