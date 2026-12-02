@@ -1,9 +1,9 @@
 {
   "season": "2026-2027",
   "source": "FEDERACION GALEGA DE BOLOS · CALENDARIO PROVISIONAL DE BOWLING 2026-2027",
-  "issued": "2026-07-17",
+  "issued": "2026-11-18",
   "status": "provisional",
-  "source_file": "CALENDARIO TEMPORADA 2026-2027_07-17-2026.pdf",
+  "source_file": "CALENDARIO TEMPORADA 2026-2027_18-11-2026.pdf",
   "classification": "verde = gallego; blanco = nacional",
   "events": [
     {
@@ -116,8 +116,8 @@
     },
     {
       "id": "FGB-2627-13",
-      "start": "2027-01-02",
-      "end": "2027-01-03",
+      "start": "2027-01-09",
+      "end": "2027-01-10",
       "category": "gallego",
       "title": "1º CIRCUITO GALEGO",
       "venue": "ARENAL - VIGO",
