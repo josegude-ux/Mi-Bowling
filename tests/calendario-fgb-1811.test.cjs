@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),sb={};
+vm.runInNewContext(read('official-calendar-2026-2027.js'),sb);
+vm.runInNewContext(read('integracion/calendario-circulares.js'),sb);
+const meta=JSON.parse(read('data/calendario-fgb-2026-2027.json')),e=meta.events,P=sb.BOWLING_FGB_PROGRESS;
+assert.equal(meta.issued,'2026-11-18');
+assert.deepEqual(JSON.parse(JSON.stringify(sb.BOWLING_OFFICIAL_CALENDAR_2026_27)),e);
+assert.equal(e.length,31);assert.equal(new Set(e.map(x=>x.id)).size,31);assert.equal(e.filter(x=>x.category==='gallego').length,10);
+assert.equal(e[12].id,'FGB-2627-13');assert.equal(e[12].start,'2027-01-09');assert.equal(e[12].end,'2027-01-10');
+assert.match(sb.BOWLING_CALENDAR_CONFIRMED['FGB-2627-12'].venue,/Torrevieja/);
+let n=0;const s=(id,count,extra={})=>{const a=e.find(x=>x.id==='FGB-2627-'+id);return {id:'s'+(++n),type:'oficial',date:a.start,title:a.title,venue:a.venue,games:Array.from({length:count},()=>({id:'g'+(++n),done:true})),...extra}};
+const c=g=>g.done===true,base=['01','08','03','13','21'].map(id=>s(id,6));
+let p=P.calculate(e,base,c);assert.equal(p.total,30);assert.equal(p.masterMinimum,true);assert.equal(p.selectionMinimum,false);
+p=P.calculate(e,[...base,s('29',8)],c);assert.equal(p.total,38);assert.equal(p.selectionMinimum,true);
+p=P.calculate(e,[...base,base[0],s('13',6,{date:'2027-01-02'}),s('13',6,{type:'entrenamiento'}),s('14',6)],c);assert.equal(p.total,30);
+p=P.calculate(e,[s('13',6,{title:'Liga Nacional'}),s('13',6,{venue:''}),s('13',6,{games:[{id:'bad',done:false}]})],c);assert.equal(p.total,0);assert.equal(p.review,2);
+p=P.calculate(e,[s('01',12),s('03',12),s('21',6)],c);assert.equal(p.masterMinimum,false);
+p=P.calculate(e,[s('29',38)],c);assert.equal(p.selectionMinimum,false);assert.equal(p.masterMinimum,false);
+const app='releases/catalogo-local-f1-fotos1/app.js',sw=read('sw.js'),hashes=JSON.parse(sw.match(/const HASHES=(\{[\s\S]*?\});/)[1]);
+assert.match(read(app),/html\+=fgbQualificationCard\(\)/);assert.match(read(app),/18\/11\/2026/);
+for(const f of ['official-calendar-2026-2027.js',app]){const hash=crypto.createHash('sha256').update(read(f)).digest('hex');for(const k of Object.keys(hashes).filter(k=>k==='./'+f||k.startsWith('./'+f+'?')))assert.equal(hashes[k],hash)}
+console.log('FGB 18/11: calendar, rules, ambiguity, no duplicates, cache PASS');
