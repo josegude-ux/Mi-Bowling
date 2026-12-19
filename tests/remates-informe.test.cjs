@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const app=fs.readFileSync(path.resolve(__dirname,'../releases/catalogo-local-f1-fotos1/app.js'),'utf8');
+const fn=app.match(/function sessionSpares\(s\)\{.*\}/)[0];
+const c={isFinalOnly:g=>!!g.finalOnly,rollsIn:(g,f)=>g.rolls.filter(r=>r.frame===f),kn:r=>r.pins.length};
+vm.runInNewContext(fn+';this.sessionSpares=sessionSpares',c);
+const P=n=>Array.from({length:n},(_,i)=>i+1);
+const g1={rolls:[{frame:1,ball:1,pins:P(10)},{frame:2,ball:1,pins:P(7)},{frame:2,ball:2,pins:[8,9,10]},{frame:3,ball:1,pins:P(8)},{frame:3,ball:2,pins:[9]},{frame:4,ball:1,pins:P(9)}]};
+const g2={finalOnly:180,rolls:[]};
+assert.deepEqual({...c.sessionSpares({games:[g1,g2]})},{opps:2,made:1});
+assert.deepEqual({...c.sessionSpares({games:[]})},{opps:0,made:0});
+assert(app.includes("tile('✓','Remates',p100(r.made,r.opps)"),'Remates tile missing in report');
+console.log('remates-informe OK');
